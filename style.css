@@ -545,3 +545,10 @@ body {
 #search-results:empty {
     display: none;
 }
+@media (max-width: 768px) {
+
+    body:has(#sidebar.show) .right-header {
+        visibility: hidden;
+    }
+
+}
