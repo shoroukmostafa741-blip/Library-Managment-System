@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <title>Book Details</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h2>Library System</h2>
+                <p>Library Management System</p>
+            </div>
+            <nav class="side-menu">
+                <a href="#">Dashboard</a>
+                <a href="index.html">Home</a>
+                <a href="catalog.html">Book Catalog</a>
+                <a href="book_details.html" class="active">Book Detail</a>
+                <a href="borrowing-history.html">Borrowing History</a>
+                <a href="member-dashboard.html">Member Dashboard</a>
+                <a href="return-book.html">Return Book</a>
+            </nav>
+        </aside>
+        <div class="main-layout">
+           <header class="header">
+            <div class="left-header">
+                <button class="menu" id="menuBtn" type="button">☰</button>
+
+            </div>
+            <div class="right-header">
+                <div class="search-container">
+                    <input type="search" id="book-search" placeholder="Search for books">
+                    <div id="search-results"></div>
+                </div>
+
+               <button class="notification" type="button">🔔</button>
+
+               <div class="profile">
+                 <span>👤</span>
+                 <p>Librarian</p>
+                </div>
+            </div>
+        </header>
+
+            <main>
+
+                <section class="book-details">
+                    <div class="book-image">
+                        <img id="book-cover" src="" alt="Book Cover">
+                    </div>
+                    <div class="book-info">
+                        <h1 id="book-title"></h1>
+
+                        <p><b> Author:</b> <span id="book-author"></span></p>
+                        <p><b>Category:</b> <span id="book-category"></span></p>
+                        <p><b>ISBN:</b> <span id="book-isbn"></span></p>
+                        <p><b>Publication Year:</b><span id="book-year"></span></p>
+
+                        <h3>Book Description</h3>
+                        <p id="book-description"></p>
+
+                        <div class="availability">
+                            <b>Availability:</b>
+                            <span id="book-status"></span>
+                        </div>
+
+                        <button type="button" id="borrow-btn">Borrow this book</button>
+                    </div>
+                </section>
+
+            </main>
+            <footer class="footer">
+                <p>&copy;2026Library Managment System</p>
+            </footer>
+        </div>
+        
+        <script src="book.js"></script>
+        <script src="script.js"></script>
+
+    </body>
+
+</html>

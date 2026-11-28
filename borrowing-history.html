@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Borrowing History </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <h2>Library System</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="side-menu">
+            <a href="#">Dashboard</a>
+            <a href="index.html">Home</a>
+            <a href="catalog.html">Book Catalog</a>
+            <a href="book_details.html">Book Detail</a>
+            <a href="borrowing-history.html" class="active">Borrowing History</a>
+            <a href="member-dashboard.html">Member Dashboard</a>
+            <a href="return-book.html">Return Book</a>
+        </nav>
+
+    </aside>
+
+    
+    <div class="main-layout">
+
+        
+        <header class="header">
+
+            <div class="left-header">
+                <button class="menu" id="menuBtn" type="button">☰</button>
+            </div>
+
+            <div class="right-header">
+                <div class="search-container">
+                    <input type="search" id="book-search" placeholder="Search for books">
+                    <div id="search-results"></div>
+                </div>
+
+                <button class="notification" type="button">🔔</button>
+
+                <div class="profile">
+                    <span>👤</span>
+                    <p>Librarian</p>
+                </div>
+
+            </div>
+
+        </header>
+
+        
+        <main>
+
+            
+            <section class="history-heading">
+
+                <div>
+                    <h1>Borrowing History</h1>
+                    <p>Track and manage your borrowed books and returns.</p>
+                </div>
+
+            </section>
+
+
+            
+            <section class="history-summary">
+
+                <div class="summary-card">
+                    <div class="summary-icon">📚</div>
+                    <div>
+                        <p>Total Borrowed</p>
+                        <h2>12</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon">↩️</div>
+                    <div>
+                        <p>Returned Books</p>
+                        <h2>8</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon">⏰</div>
+                    <div>
+                        <p>Overdue Books</p>
+                        <h2>2</h2>
+                    </div>
+                </div>
+
+            </section>
+
+
+            
+            <section class="history-section">
+
+                <div class="history-top">
+
+                    <div>
+                        <h2>Borrowing Records</h2>
+                        <p>View all your borrowing activities.</p>
+                    </div>
+
+                    <div class="history-filters">
+
+                        <input
+                            type="search"
+                            id="history-search"
+                            placeholder="Search by book title">
+
+                        <select id="status-filter">
+                            <option value="all">All Status</option>
+                            <option value="Borrowed">Borrowed</option>
+                            <option value="Returned">Returned</option>
+                            <option value="Overdue">Overdue</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                
+                <div class="history-table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Borrow Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Clean Code</td>
+                                <td>Robert C. Martin</td>
+                                <td>10/11/2026</td>
+                                <td>24/11/2026</td>
+                                <td>--</td>
+                                <td>
+                                    <span class="history-status borrowed">
+                                        Borrowed
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="book_details.html?id=1"
+                                       class="view-details">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Design Patterns</td>
+                                <td>Erich Gamma et al.</td>
+                                <td>02/11/2026</td>
+                                <td>16/11/2026</td>
+                                <td>15/11/2026</td>
+                                <td>
+                                    <span class="history-status returned">
+                                        Returned
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="book_details.html?id=5"
+                                       class="view-details">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Effective C++</td>
+                                <td>Scott Meyers</td>
+                                <td>15/11/2026</td>
+                                <td>22/11/2026</td>
+                                <td>--</td>
+                                <td>
+                                    <span class="history-status overdue">
+                                        Overdue
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="book_details.html?id=17"
+                                       class="view-details">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Introduction to Algorithms</td>
+                                <td>Thomas H. Cormen et al.</td>
+                                <td>18/11/2026</td>
+                                <td>02/12/2026</td>
+                                <td>--</td>
+                                <td>
+                                    <span class="history-status borrowed">
+                                        Borrowed
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="book_details.html?id=11"
+                                       class="view-details">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Head First Java</td>
+                                <td>Kathy Sierra, Bert Bates</td>
+                                <td>01/11/2026</td>
+                                <td>15/11/2026</td>
+                                <td>14/11/2026</td>
+                                <td>
+                                    <span class="history-status returned">
+                                        Returned
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="book_details.html?id=23"
+                                       class="view-details">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>CSS Secrets</td>
+                                <td>Lea Verou</td>
+                                <td>20/11/2026</td>
+                                <td>27/11/2026</td>
+                                <td>--</td>
+                                <td>
+                                    <span class="history-status overdue">
+                                        Overdue
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="book_details.html?id=35"
+                                       class="view-details">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        
+        <footer class="footer">
+            <p>&copy; 2026 Library Management System</p>
+        </footer>
+
+    </div>
+
+
+    
+    <script src="book.js"></script>
+    <script src="borrowing-history.js"></script>
+
+
+</body>
+</html>
