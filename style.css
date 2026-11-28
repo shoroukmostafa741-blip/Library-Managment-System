@@ -542,3 +542,6 @@ body {
     }
 
 }
+#search-results:empty {
+    display: none;
+}
