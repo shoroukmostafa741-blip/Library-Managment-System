@@ -203,12 +203,12 @@ statusFilter.addEventListener("change", filterHistory);
 
 document.getElementById("menuBtn").onclick = function() {
 
-    const sidebar = document.getElementById("sidebar");
+    var sidebar = document.getElementById("sidebar");
 
-    if (window.getComputedStyle(sidebar).display === "none") {
-        sidebar.style.display = "block";
+    if (window.innerWidth<=768) {
+        sidebar.classList.toggle("show");
     } else {
-        sidebar.style.display = "none";
+        sidebar.classList.toggle("hide");
     }
 };
 
