@@ -228,7 +228,7 @@ body {
     }
 
     main {
-        padding: 15px;
+       padding:15px;
     }
 
     .book-details {
@@ -510,4 +510,43 @@ body {
     margin: 0;
     color: var(--light-text);
     font-size: 14px;
+}
+
+
+@media (max-width: 768px) {
+
+    #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: 260px;
+        max-width: 80vw;
+        height: 100vh;
+
+        display: block;
+        box-sizing: border-box;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+
+        z-index: 1000;
+        overflow-y: auto;
+        box-shadow: 3px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-layout {
+        width: 100%;
+        min-width: 0;
+    }
+
+    main {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
