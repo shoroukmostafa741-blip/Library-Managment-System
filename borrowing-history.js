@@ -199,18 +199,25 @@ historySearch.addEventListener("input", filterHistory);
 statusFilter.addEventListener("change", filterHistory);
 
 
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
 
+menuBtn.addEventListener("click", function() {
 
-document.getElementById("menuBtn").onclick = function() {
+    if (window.matchMedia("(max-width: 768px)").matches) {
 
-    var sidebar = document.getElementById("sidebar");
-
-    if (window.innerWidth<=768) {
+        sidebar.classList.remove("hide");
         sidebar.classList.toggle("show");
+
     } else {
+
         sidebar.classList.toggle("hide");
+
     }
-};
+
+});
+
+
 
 
 
