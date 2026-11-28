@@ -1,13 +1,19 @@
-
 document.getElementById("menuBtn").onclick = function () {
+
     var sidebar = document.getElementById("sidebar");
 
-    if (sidebar.style.display === "none") {
-        sidebar.style.display = "block";
+    if (window.innerWidth <= 768) {
+
+        sidebar.classList.toggle("show");
+
     } else {
-        sidebar.style.display = "none";
+
+        sidebar.classList.toggle("hide");
+
     }
+
 };
+
 const bookTitle = document.getElementById("book-title");
 const bookAuthor = document.getElementById("book-author");
 const bookCategory = document.getElementById("book-category");
