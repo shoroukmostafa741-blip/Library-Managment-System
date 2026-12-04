@@ -18,7 +18,9 @@ const bookTitle = document.getElementById("book-title");
 const bookAuthor = document.getElementById("book-author");
 const bookCategory = document.getElementById("book-category");
 const bookISBN = document.getElementById("book-isbn");
+const bookPublisher = document.getElementById("book-publisher");
 const bookYear = document.getElementById("book-year");
+const bookPages = document.getElementById("book-pages");
 const bookDescription = document.getElementById("book-description");
 const bookStatus = document.getElementById("book-status");
 const bookCover = document.getElementById("book-cover");
@@ -45,7 +47,9 @@ function displayBook(book) {
     bookCategory.textContent = book.category;
 
     bookISBN.textContent = book.isbn || "Not available";
+    bookPublisher.textContent = book.publisher || "Not available";
     bookYear.textContent = book.year || "Not available";
+    bookPages.textContent = book.Pages || "Not available";
     bookDescription.textContent = book.description || "No description available.";
 
     
