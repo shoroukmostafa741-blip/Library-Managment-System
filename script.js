@@ -31,7 +31,14 @@ const searchInput = document.getElementById("book-search");
 const urlParams = new URLSearchParams(window.location.search);
 const bookId = urlParams.get("id") || "1";
 
-
+const savedBookStatuses = JSON.parse(
+    localStorage.getItem("bookStatuses") || "{}"
+);
+books.forEach(book=> {
+    if(savedBookStatuses[book.id]){
+        book.availability = savedBookStatuses[book.id];
+    }
+});
 let selectedBook = books.find(book => book.id === bookId);
 
 
@@ -86,13 +93,54 @@ borrowBtn.addEventListener("click", function () {
     if (selectedBook.availability === "Available") {
 
         selectedBook.availability = "Borrowed";
+        savedBookStatuses[selectedBook.id] = "Borrowed";
+        localStorage.setItem(
+            "bookStatuses",
+            JSON.stringify(savedBookStatuses)
+        );
+        const borrowDate = new Date();
+        const dueDate = new Date(borrowDate);
+        dueDate.setDate(dueDate.getDate() + 14);
+
+        borrowingRecords.push({
+            bookId: selectedBook.id,
+            borrowDate: borrowDate.toISOString().split("T")[0],
+            dueDate: dueDate.toISOString().split("T")[0],
+            returnDate: null
+        });
+        localStorage.setItem(
+            "borrowingRecords",
+            JSON.stringify(borrowingRecords)
+        );
 
         updateBookStatus();
 
         alert("Book borrowed successfully!");
 
     }else{
-        alert("Your reservation request has been submitted successfully!");
+        const reservations = JSON.parse(
+            localStorage.getItem("reservations") || "[]"
+        );
+
+        const alreadyReserved = reservations.some(
+            reservation => reservation.bookId===selectedBook.id
+        );
+
+        if(alreadyReserved){
+            alert("You have already reserved this book");
+            return;
+        }
+        reservations.push({
+            book.id: selectedBook.id,
+            bookTitle: selectedBook.title,
+            reservationDate: new Date().toISOString().split("T")[0],
+            status: "pending"
+        });
+        localStorage.setItem(
+            "reservations",
+            JSON.stringify(reservations)
+        );
+        alert("Reservation request submitted successfully!");
     }
 
 });
