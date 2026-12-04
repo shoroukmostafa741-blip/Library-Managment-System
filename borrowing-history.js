@@ -94,6 +94,22 @@ function getBookStatus(record) {
     return "Borrowed";
 }
 
+function calculateFine(record) {
+
+    const endDate = record.returnDate
+        ? new Date(record.returnDate + "T00:00:00")
+        : new Date();
+
+    const dueDate = new Date(record.dueDate + "T00:00:00");
+
+    const lateDays = Math.max(
+        0,
+        Math.floor((endDate - dueDate) / (1000 * 60 * 60 * 24))
+    );
+
+    return lateDays * 50;
+}
+
 
 
 
@@ -104,7 +120,7 @@ function displayHistory(records) {
     if (records.length === 0) {
         historyTable.innerHTML = `
             <tr>
-                <td colspan="7" style="text-align:center; padding:25px;">
+                <td colspan="8" style="text-align:center; padding:25px;">
                     No borrowing records found.
                 </td>
             </tr>
@@ -125,13 +141,14 @@ function displayHistory(records) {
         const status = getBookStatus(record);
 
         const row = document.createElement("tr");
-
+        const fineAmount = calculateFine(record);
         row.innerHTML = `
             <td>${book.title}</td>
             <td>${book.author}</td>
             <td>${formatDate(record.borrowDate)}</td>
             <td>${formatDate(record.dueDate)}</td>
             <td>${formatDate(record.returnDate)}</td>
+            <td>${fineAmount} EGP</td>
             <td>
                 <span class="history-status ${status.toLowerCase()}">
                     ${status}
