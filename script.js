@@ -75,7 +75,7 @@ function updateBookStatus() {
     } else {
         bookStatus.classList.add("borrowed");
         borrowBtn.disabled = true;
-        borrowBtn.textContent = "Currently Borrowed";
+        borrowBtn.textContent = "Reserve this book";
     }
 
 }
@@ -91,6 +91,8 @@ borrowBtn.addEventListener("click", function () {
 
         alert("Book borrowed successfully!");
 
+    }else{
+        alert("Your reservation request has been submitted successfully!");
     }
 
 });
