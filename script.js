@@ -49,7 +49,7 @@ function displayBook(book) {
     bookISBN.textContent = book.isbn || "Not available";
     bookPublisher.textContent = book.publisher || "Not available";
     bookYear.textContent = book.year || "Not available";
-    bookPages.textContent = book.Pages || "Not available";
+    bookPages.textContent = book.pages || "Not available";
     bookDescription.textContent = book.description || "No description available.";
 
     
