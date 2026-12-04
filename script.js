@@ -34,6 +34,11 @@ const bookId = urlParams.get("id") || "1";
 const savedBookStatuses = JSON.parse(
     localStorage.getItem("bookStatuses") || "{}"
 );
+
+let borrowingRecords = JSON.parse(
+    localStorage.getItem("borrowingRecords") || "[]"
+);
+
 books.forEach(book=> {
     if(savedBookStatuses[book.id]){
         book.availability = savedBookStatuses[book.id];
@@ -81,7 +86,7 @@ function updateBookStatus() {
         borrowBtn.textContent = "Borrow this book";
     } else {
         bookStatus.classList.add("borrowed");
-        borrowBtn.disabled = true;
+        borrowBtn.disabled = false;
         borrowBtn.textContent = "Reserve this book";
     }
 
@@ -131,7 +136,7 @@ borrowBtn.addEventListener("click", function () {
             return;
         }
         reservations.push({
-            book.id: selectedBook.id,
+            bookId: selectedBook.id,
             bookTitle: selectedBook.title,
             reservationDate: new Date().toISOString().split("T")[0],
             status: "pending"
