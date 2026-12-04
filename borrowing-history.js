@@ -1,4 +1,4 @@
-const borrowingRecords = [
+const defaultBorrowingRecords = [
     {
         bookId: "2",
         borrowDate: "2026-11-10",
@@ -37,6 +37,17 @@ const borrowingRecords = [
     }
 ];
 
+let borrowingRecords = JSON.parse(
+    localStorage.getItem("borrowingRecords")
+);
+
+if(borrowingRecords===null){
+    borrowingRecords = defaultBorrowingRecords;
+    localStorage.setItem(
+        "borrowingRecords",
+        JSON.stringify(borrowingRecords)
+    );
+}
 
 
 const historyTable = document.querySelector(".history-table tbody");
