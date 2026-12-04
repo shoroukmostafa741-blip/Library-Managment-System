@@ -45,15 +45,23 @@ let borrowingRecords = [...defaultBorrowingRecords];
 
 savedBorrowingRecords.forEach(function(savedRecord) {
 
-    const exists = borrowingRecords.some(function(record) {
+    const existingIndex = borrowingRecords.findIndex(function(record) {
         return record.bookId === savedRecord.bookId &&
                record.borrowDate === savedRecord.borrowDate;
     });
 
-    if (!exists) {
+    if (existingIndex !== -1) {
+        borrowingRecords[existingIndex] = savedRecord;
+    } else {
         borrowingRecords.push(savedRecord);
     }
 });
+
+localStorage.setItem(
+    "borrowingRecords",
+    JSON.stringify(borrowingRecords)
+);
+
 
 localStorage.setItem(
     "borrowingRecords",
