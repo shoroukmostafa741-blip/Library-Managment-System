@@ -37,17 +37,28 @@ const defaultBorrowingRecords = [
     }
 ];
 
-let borrowingRecords = JSON.parse(
-    localStorage.getItem("borrowingRecords")
+const savedBorrowingRecords = JSON.parse(
+    localStorage.getItem("borrowingRecords") || "[]"
 );
 
-if(borrowingRecords===null){
-    borrowingRecords = defaultBorrowingRecords;
-    localStorage.setItem(
-        "borrowingRecords",
-        JSON.stringify(borrowingRecords)
-    );
-}
+let borrowingRecords = [...defaultBorrowingRecords];
+
+savedBorrowingRecords.forEach(function(savedRecord) {
+
+    const exists = borrowingRecords.some(function(record) {
+        return record.bookId === savedRecord.bookId &&
+               record.borrowDate === savedRecord.borrowDate;
+    });
+
+    if (!exists) {
+        borrowingRecords.push(savedRecord);
+    }
+});
+
+localStorage.setItem(
+    "borrowingRecords",
+    JSON.stringify(borrowingRecords)
+);
 
 
 const historyTable = document.querySelector(".history-table tbody");
